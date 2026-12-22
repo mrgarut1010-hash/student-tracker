@@ -14,11 +14,11 @@ CORS(app)
 
 def get_db():
     return psycopg2.connect(
-        host="aws-1-ap-southeast-1.pooler.supabase.com",
-        port="5432",
-        dbname="postgres",
-        user="postgres.gfyabewgdjahxdqdhdnq",
-        password="Maulana2601197"
+        host=os.getenv("DB_HOST"),
+        port=os.getenv("DB_PORT"),
+        dbname=os.getenv("DB_NAME"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD")
     )
 
 client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
